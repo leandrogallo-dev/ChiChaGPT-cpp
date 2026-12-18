@@ -291,7 +291,7 @@ $$
 **Atención causal** (`M` es la máscara: `-∞` por encima de la diagonal):
 
 $$
-\mathrm{Attn}(Q,K,V)=\mathrm{softmax}\!\left(\frac{QK^\top}{\sqrt{d_k}}+M\right)V,\qquad d_k=\frac{d}{h}
+\mathrm{Attn}(Q,K,V)=\mathrm{softmax}\left(\frac{QK^\top}{\sqrt{d_k}}+M\right)V,\qquad d_k=\frac{d}{h}
 $$
 
 **Normalización**:
@@ -303,13 +303,13 @@ $$
 **Feed-forward**:
 
 $$
-\mathrm{FFN}(x)=\max(0,\,xW_1+b_1)\,W_2+b_2
+\mathrm{FFN}(x)=\max(0, xW_1+b_1) W_2+b_2
 $$
 
 **Pérdida** (cross-entropy, softmax fusionado con su gradiente para evitar copias):
 
 $$
-\mathcal{L}=-\frac{1}{T}\sum_{t=1}^{T}\log p_\theta\!\left(y_t \mid x_{\le t}\right)
+\mathcal{L}=-\frac{1}{T}\sum_{t=1}^{T}\log p_\theta\left(y_t \mid x_{\le t}\right)
 $$
 
 ### Inicialización
@@ -349,22 +349,26 @@ El número de réplicas es `min(4, hilos disponibles)`. Con `OPENBLAS_NUM_THREAD
 **Optimizador**: Adam (β₁ = 0.9, β₂ = 0.999, ε = 1e-8), sin weight decay. Antes de cada paso se recorta la norma global del gradiente:
 
 $$
-g \leftarrow g\cdot\min\!\left(1,\ \frac{c}{\lVert g\rVert_2}\right),\quad c=1
+g \leftarrow g\cdot\min\left(1,\ \frac{c}{\lVert g\rVert_2}\right),\quad c=1
 $$
 
 $$
-m\leftarrow\beta_1 m+(1-\beta_1)\,g,\qquad v\leftarrow\beta_2 v+(1-\beta_2)\,g^2,\qquad
-w\leftarrow w-\eta\,\frac{m/(1-\beta_1^{t})}{\sqrt{v/(1-\beta_2^{t})}+\varepsilon}
+m\leftarrow\beta_1 m+(1-\beta_1) g,\qquad v\leftarrow\beta_2 v+(1-\beta_2) g^2,\qquad
+w\leftarrow w-\eta \frac{m/(1-\beta_1^{t})}{\sqrt{v/(1-\beta_2^{t})}+\varepsilon}
 $$
 
 **Learning rate** (`lr_at`): warmup lineal durante `W = 200` pasos y luego decaimiento coseno hasta el final (`S = 8000` pasos), de `η_max = 3e-3` a `η_min = 3e-4`:
 
+Durante el warmup (`s < W`):
+
 $$
-\eta(s)=
-\begin{cases}
-\eta_{\max}\,\dfrac{s}{W} & s<W\\[2ex]
-\eta_{\min}+\dfrac{1}{2}\left(\eta_{\max}-\eta_{\min}\right)\left(1+\cos\!\left(\pi\,\dfrac{s-W}{S-W}\right)\right) & s\ge W
-\end{cases}
+\eta(s)=\eta_{\max}\dfrac{s}{W}
+$$
+
+Después del warmup (`s ≥ W`), decaimiento coseno:
+
+$$
+\eta(s)=\eta_{\min}+\dfrac{1}{2}\left(\eta_{\max}-\eta_{\min}\right)\left(1+\cos\left(\pi\dfrac{s-W}{S-W}\right)\right)
 $$
 
 **Qué imprime**:

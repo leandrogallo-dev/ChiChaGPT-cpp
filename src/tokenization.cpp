@@ -204,5 +204,5 @@ int main() {
     return 0;
 }
 
-// g++ -std=c++17 -O3 -march=znver1 -fopenmp tokenization.cpp -o tokenization
+// g++ -std=c++17 -O3 -march=znver1 -fopenmp src/tokenization.cpp -o tokenization && ./tokenization
 // ./tokenization

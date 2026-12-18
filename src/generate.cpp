@@ -53,5 +53,5 @@ int main() {
     return 0;
 }
 
-// g++ -std=c++17 -O3 -march=znver1 -mtune=znver1 -fopenmp generate.cpp -o generate -lopenblas
+// g++ -std=c++17 -O3 -march=znver1 -mtune=znver1 -fopenmp src/generate.cpp -o generate -lopenblas && ./generate
 // ./generate

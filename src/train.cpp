@@ -102,5 +102,5 @@ int main() {
     return 0;
 }
 
-// g++ -std=c++17 -O3 -march=znver1 -mtune=znver1 -ffast-math -fno-math-errno -fopenmp train.cpp -o train -lopenblas
+// g++ -std=c++17 -O3 -march=znver1 -mtune=znver1 -ffast-math -fno-math-errno -fopenmp src/train.cpp -o train -lopenblas
 // OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=4 OMP_PROC_BIND=close OMP_PLACES=cores ./train
